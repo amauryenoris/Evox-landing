@@ -138,14 +138,14 @@
   }
 
   .logo-image {
-    height: 40px;
+    height: 56px;
     width: auto;
     display: block;
   }
 
   @media (max-width: 768px) {
     .logo-image {
-      height: 32px;
+      height: 46px;
     }
   }
 

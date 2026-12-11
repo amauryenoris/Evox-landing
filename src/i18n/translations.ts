@@ -101,7 +101,7 @@ const en = {
   },
   whyChooseUs: {
     titleLead: 'Why Choose',
-    titleAccent: 'EvoX',
+    titleAccent: 'EvoX Automated Solutions',
     subtitle: 'We handle the technology so you can run your business.',
     items: [
       { title: 'We listen first', description: 'We learn your business before we touch any tool.' },
@@ -303,7 +303,7 @@ const es: Translations = {
   },
   whyChooseUs: {
     titleLead: '¿Por qué elegir',
-    titleAccent: 'EvoX?',
+    titleAccent: 'EvoX Automated Solutions?',
     subtitle: 'Nosotros nos encargamos de la tecnología para que tú dirijas tu negocio.',
     items: [
       { title: 'Primero escuchamos', description: 'Conocemos tu negocio antes de tocar cualquier herramienta.' },

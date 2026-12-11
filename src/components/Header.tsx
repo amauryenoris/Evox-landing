@@ -18,7 +18,7 @@ export default function Header({ linkBase = '' }: HeaderProps) {
         <div className="flex items-center justify-between h-20">
           <div className="logo">
             <img
-              src="/assets/logo/sobre_fondo_oscuro.png"
+              src="/assets/logo/evox_automated_solutions.svg"
               alt="EvoX Automated Solutions"
               className="logo-image"
             />

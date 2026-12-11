@@ -16,9 +16,9 @@ export default function Footer({ onNavigate }: FooterProps) {
           <div className="md:col-span-2">
             <div className="flex items-center mb-4">
               <img
-                src="/assets/logo/sobre_fondo_oscuro.png"
+                src="/assets/logo/evox_automated_solutions_horizontal.svg"
                 alt="EvoX Automated Solutions"
-                className="h-10 w-auto"
+                className="h-8 w-auto"
               />
             </div>
             <p className="text-gray-400 text-sm mb-4 max-w-md">
