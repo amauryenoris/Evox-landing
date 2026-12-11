@@ -1,8 +1,14 @@
 import { useState, FormEvent } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, Loader } from 'lucide-react';
 import { submitContactForm, sendEmailNotification, ContactSubmission } from '../lib/supabase';
+import { useLanguage } from '../i18n/useLanguage';
+import type { Translations } from '../i18n/translations';
+
+type ErrorKey = keyof Translations['contact']['errors'];
+type FormErrors = Partial<Record<keyof ContactSubmission, ErrorKey>>;
 
 export default function ContactForm() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState<ContactSubmission>({
     name: '',
     email: '',
@@ -13,35 +19,35 @@ export default function ContactForm() {
   });
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<FormErrors>({});
 
   const validateForm = (): boolean => {
-    const newErrors: Record<string, string> = {};
+    const newErrors: FormErrors = {};
 
     if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
+      newErrors.name = 'nameRequired';
     }
 
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = 'emailRequired';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email address';
+      newErrors.email = 'emailInvalid';
     }
 
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone number is required';
+      newErrors.phone = 'phoneRequired';
     } else if (!/^\+?[\d\s\-()]+$/.test(formData.phone)) {
-      newErrors.phone = 'Please enter a valid phone number';
+      newErrors.phone = 'phoneInvalid';
     }
 
     if (!formData.company_name.trim()) {
-      newErrors.company_name = 'Company name is required';
+      newErrors.company_name = 'companyRequired';
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = 'Message is required';
+      newErrors.message = 'messageRequired';
     } else if (formData.message.length > 500) {
-      newErrors.message = 'Message must be 500 characters or less';
+      newErrors.message = 'messageTooLong';
     }
 
     setErrors(newErrors);
@@ -92,7 +98,7 @@ export default function ContactForm() {
   const handleChange = (field: keyof ContactSubmission, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
     if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: '' }));
+      setErrors(prev => ({ ...prev, [field]: undefined }));
     }
   };
 
@@ -101,20 +107,20 @@ export default function ContactForm() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-            Let's talk about{' '}
+            {t.contact.titleLead}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1DAA6C] to-[#168B57]">
-              your business
+              {t.contact.titleAccent}
             </span>
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Tell us what's slowing you down. We'll take it from there.
+            {t.contact.subtitle}
           </p>
         </div>
 
         <div className="grid lg:grid-cols-5 gap-12">
           <div className="lg:col-span-2 space-y-8">
             <div className="animate-fade-in-up">
-              <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
+              <h3 className="text-2xl font-bold text-white mb-6">{t.contact.infoTitle}</h3>
 
               <div className="space-y-6">
                 <a
@@ -125,7 +131,7 @@ export default function ContactForm() {
                     <Phone className="w-6 h-6 text-[#1DAA6C]" />
                   </div>
                   <div>
-                    <div className="text-sm text-gray-400 mb-1">Phone</div>
+                    <div className="text-sm text-gray-400 mb-1">{t.contact.phone}</div>
                     <div className="text-white font-semibold">(561) 643-3909</div>
                   </div>
                 </a>
@@ -138,7 +144,7 @@ export default function ContactForm() {
                     <Mail className="w-6 h-6 text-[#1DAA6C]" />
                   </div>
                   <div>
-                    <div className="text-sm text-gray-400 mb-1">Email</div>
+                    <div className="text-sm text-gray-400 mb-1">{t.contact.email}</div>
                     <div className="text-white font-semibold break-all">admin@evoxautomation.cloud</div>
                   </div>
                 </a>
@@ -148,7 +154,7 @@ export default function ContactForm() {
                     <MapPin className="w-6 h-6 text-[#1DAA6C]" />
                   </div>
                   <div>
-                    <div className="text-sm text-gray-400 mb-1">Location</div>
+                    <div className="text-sm text-gray-400 mb-1">{t.contact.location}</div>
                     <div className="text-white font-semibold">Miami, Florida</div>
                   </div>
                 </div>
@@ -156,28 +162,14 @@ export default function ContactForm() {
             </div>
 
             <div className="bg-gradient-to-br from-[#1DAA6C]/10 to-transparent border border-[#1DAA6C]/20 rounded-lg p-6 animate-fade-in-up animation-delay-200">
-              <h4 className="text-lg font-bold text-white mb-3">Why Contact Us?</h4>
+              <h4 className="text-lg font-bold text-white mb-3">{t.contact.whyTitle}</h4>
               <ul className="space-y-2 text-gray-400 text-sm">
-                <li className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-[#1DAA6C] rounded-full"></div>
-                  Free 1-hour call
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-[#1DAA6C] rounded-full"></div>
-                  A straight answer on what you need
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-[#1DAA6C] rounded-full"></div>
-                  No obligation, no pressure
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-[#1DAA6C] rounded-full"></div>
-                  English or Spanish
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-[#1DAA6C] rounded-full"></div>
-                  Quick response time
-                </li>
+                {t.contact.reasons.map((reason) => (
+                  <li key={reason} className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 bg-[#1DAA6C] rounded-full"></div>
+                    {reason}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -187,7 +179,7 @@ export default function ContactForm() {
               <div className="grid md:grid-cols-2 gap-6 mb-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-semibold text-white mb-2">
-                    Name <span className="text-red-500">*</span>
+                    {t.contact.fields.name} <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -197,19 +189,19 @@ export default function ContactForm() {
                     className={`w-full px-4 py-3 bg-black border ${
                       errors.name ? 'border-red-500' : 'border-gray-700'
                     } rounded-lg text-white focus:outline-none focus:border-[#1DAA6C] transition-colors`}
-                    placeholder="John Doe"
+                    placeholder={t.contact.placeholders.name}
                   />
                   {errors.name && (
                     <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
-                      {errors.name}
+                      {t.contact.errors[errors.name]}
                     </p>
                   )}
                 </div>
 
                 <div>
                   <label htmlFor="email" className="block text-sm font-semibold text-white mb-2">
-                    Email <span className="text-red-500">*</span>
+                    {t.contact.fields.email} <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="email"
@@ -219,12 +211,12 @@ export default function ContactForm() {
                     className={`w-full px-4 py-3 bg-black border ${
                       errors.email ? 'border-red-500' : 'border-gray-700'
                     } rounded-lg text-white focus:outline-none focus:border-[#1DAA6C] transition-colors`}
-                    placeholder="john@example.com"
+                    placeholder={t.contact.placeholders.email}
                   />
                   {errors.email && (
                     <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
-                      {errors.email}
+                      {t.contact.errors[errors.email]}
                     </p>
                   )}
                 </div>
@@ -233,7 +225,7 @@ export default function ContactForm() {
               <div className="grid md:grid-cols-2 gap-6 mb-6">
                 <div>
                   <label htmlFor="phone" className="block text-sm font-semibold text-white mb-2">
-                    Phone <span className="text-red-500">*</span>
+                    {t.contact.fields.phone} <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="tel"
@@ -248,14 +240,14 @@ export default function ContactForm() {
                   {errors.phone && (
                     <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
-                      {errors.phone}
+                      {t.contact.errors[errors.phone]}
                     </p>
                   )}
                 </div>
 
                 <div>
                   <label htmlFor="company_name" className="block text-sm font-semibold text-white mb-2">
-                    Company Name <span className="text-red-500">*</span>
+                    {t.contact.fields.company} <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -265,12 +257,12 @@ export default function ContactForm() {
                     className={`w-full px-4 py-3 bg-black border ${
                       errors.company_name ? 'border-red-500' : 'border-gray-700'
                     } rounded-lg text-white focus:outline-none focus:border-[#1DAA6C] transition-colors`}
-                    placeholder="Your Company"
+                    placeholder={t.contact.placeholders.company}
                   />
                   {errors.company_name && (
                     <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
-                      {errors.company_name}
+                      {t.contact.errors[errors.company_name]}
                     </p>
                   )}
                 </div>
@@ -278,7 +270,7 @@ export default function ContactForm() {
 
               <div className="mb-6">
                 <label htmlFor="preferred_time" className="block text-sm font-semibold text-white mb-2">
-                  Preferred Consultation Time <span className="text-gray-500">(Optional)</span>
+                  {t.contact.fields.preferredTime} <span className="text-gray-500">{t.contact.fields.optional}</span>
                 </label>
                 <input
                   type="text"
@@ -286,14 +278,14 @@ export default function ContactForm() {
                   value={formData.preferred_time}
                   onChange={(e) => handleChange('preferred_time', e.target.value)}
                   className="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg text-white focus:outline-none focus:border-[#1DAA6C] transition-colors"
-                  placeholder="e.g., Monday afternoons, Tuesday 2-4pm"
+                  placeholder={t.contact.placeholders.preferredTime}
                 />
               </div>
 
               <div className="mb-6">
                 <label htmlFor="message" className="block text-sm font-semibold text-white mb-2">
-                  Message <span className="text-red-500">*</span>
-                  <span className="text-gray-500 text-xs ml-2">(Max 500 characters)</span>
+                  {t.contact.fields.message} <span className="text-red-500">*</span>
+                  <span className="text-gray-500 text-xs ml-2">{t.contact.fields.messageLimit}</span>
                 </label>
                 <textarea
                   id="message"
@@ -304,13 +296,13 @@ export default function ContactForm() {
                   className={`w-full px-4 py-3 bg-black border ${
                     errors.message ? 'border-red-500' : 'border-gray-700'
                   } rounded-lg text-white focus:outline-none focus:border-[#1DAA6C] transition-colors resize-none`}
-                  placeholder="What takes up most of your time?"
+                  placeholder={t.contact.placeholders.message}
                 />
                 <div className="flex justify-between items-center mt-1">
                   {errors.message ? (
                     <p className="text-red-500 text-xs flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
-                      {errors.message}
+                      {t.contact.errors[errors.message]}
                     </p>
                   ) : (
                     <div></div>
@@ -322,14 +314,14 @@ export default function ContactForm() {
               {status === 'success' && (
                 <div className="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-lg flex items-center gap-3 text-green-400">
                   <CheckCircle className="w-5 h-5 flex-shrink-0" />
-                  <p className="text-sm">Thank you! We'll get back to you within 24 hours.</p>
+                  <p className="text-sm">{t.contact.success}</p>
                 </div>
               )}
 
               {status === 'error' && (
                 <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg flex items-center gap-3 text-red-400">
                   <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                  <p className="text-sm">Something went wrong. Please try again or contact us directly.</p>
+                  <p className="text-sm">{t.contact.failure}</p>
                 </div>
               )}
 
@@ -341,12 +333,12 @@ export default function ContactForm() {
                 {status === 'loading' ? (
                   <>
                     <Loader className="w-5 h-5 animate-spin" />
-                    Sending...
+                    {t.contact.sending}
                   </>
                 ) : (
                   <>
                     <Send className="w-5 h-5" />
-                    Send Message
+                    {t.contact.send}
                   </>
                 )}
               </button>

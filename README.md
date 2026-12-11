@@ -52,6 +52,10 @@ src/
     CTASection.tsx
     FloatingCTA.tsx
     Footer.tsx
+    PrivacyPolicy.tsx       # página /privacy (rewrite en vercel.json)
+  i18n/
+    translations.ts         # textos en inglés y español
+    privacy.ts              # texto de la política de privacidad
   lib/
     supabase.ts             # cliente Supabase
 public/

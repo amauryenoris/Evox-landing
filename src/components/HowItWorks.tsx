@@ -1,51 +1,24 @@
 import { Phone, Stethoscope, FileText, Code, GraduationCap, HeadphonesIcon } from 'lucide-react';
+import { useLanguage } from '../i18n/useLanguage';
 
-const steps = [
-  {
-    icon: Phone,
-    title: 'Free call',
-    description: 'Tell us your goals, budget and how you work today.',
-  },
-  {
-    icon: Stethoscope,
-    title: 'Diagnosis',
-    description: 'What to fix first, which tools, cost and time.',
-  },
-  {
-    icon: FileText,
-    title: 'Clear proposal',
-    description: 'Fixed scope and price. No surprises.',
-  },
-  {
-    icon: Code,
-    title: 'Setup',
-    description: 'We build, connect and test.',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Training',
-    description: 'Your team learns to use it.',
-  },
-  {
-    icon: HeadphonesIcon,
-    title: 'Ongoing support',
-    description: 'Monthly maintenance and adjustments.',
-  },
-];
+const stepIcons = [Phone, Stethoscope, FileText, Code, GraduationCap, HeadphonesIcon];
 
 export default function HowItWorks() {
+  const { t } = useLanguage();
+  const { steps } = t.howItWorks;
+
   return (
     <section className="py-24 bg-gradient-to-b from-gray-900 to-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-            How It{' '}
+            {t.howItWorks.titleLead}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1DAA6C] to-[#168B57]">
-              Works
+              {t.howItWorks.titleAccent}
             </span>
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Six steps, one point of contact.
+            {t.howItWorks.subtitle}
           </p>
         </div>
 
@@ -53,7 +26,10 @@ export default function HowItWorks() {
           <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gray-800 to-transparent hidden lg:block"></div>
 
           <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-8 relative">
-            {steps.map((step, index) => (
+            {steps.map((step, index) => {
+              const Icon = stepIcons[index];
+
+              return (
               <div
                 key={index}
                 className="relative animate-fade-in-up"
@@ -62,7 +38,7 @@ export default function HowItWorks() {
                 <div className="flex flex-col items-center text-center">
                   <div className="relative mb-6">
                     <div className="w-20 h-20 bg-gradient-to-br from-[#1DAA6C] to-[#168B57] rounded-full flex items-center justify-center shadow-lg shadow-[#1DAA6C]/20 relative z-10">
-                      <step.icon className="w-10 h-10 text-black" />
+                      <Icon className="w-10 h-10 text-black" />
                     </div>
                     <div className="absolute -top-2 -right-2 w-8 h-8 bg-black border-2 border-[#1DAA6C] rounded-full flex items-center justify-center z-20 shadow-lg shadow-[#1DAA6C]/40">
                       <span className="text-[#1DAA6C] text-sm font-bold">{index + 1}</span>
@@ -79,7 +55,8 @@ export default function HowItWorks() {
                   </div>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

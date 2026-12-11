@@ -1,4 +1,5 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { useLanguage } from '../i18n/useLanguage';
 
 interface HeroProps {
   onCTAClick: () => void;
@@ -6,6 +7,7 @@ interface HeroProps {
 }
 
 export default function Hero({ onCTAClick, onStoriesClick }: HeroProps) {
+  const { t } = useLanguage();
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
       <div className="absolute inset-0 overflow-hidden">
@@ -24,20 +26,20 @@ export default function Hero({ onCTAClick, onStoriesClick }: HeroProps) {
         <div className="animate-fade-in-up">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 border border-[#1DAA6C]/30 rounded-full mb-8">
             <Sparkles className="w-4 h-4 text-[#1DAA6C]" />
-            <span className="text-sm text-gray-300">Your technology partner in Miami</span>
+            <span className="text-sm text-gray-300">{t.hero.eyebrow}</span>
           </div>
         </div>
 
         <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-fade-in-up">
-          We speak business first.
+          {t.hero.titleLead}
           <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1DAA6C] to-[#168B57]">
-            Technology second.
+            {t.hero.titleAccent}
           </span>
         </h1>
 
         <p className="text-xl sm:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto animate-fade-in-up animation-delay-200">
-          One point of contact to choose, set up and connect the tools your business needs, and teach your team to use them.
+          {t.hero.subtitle}
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up animation-delay-400">
@@ -45,7 +47,7 @@ export default function Hero({ onCTAClick, onStoriesClick }: HeroProps) {
             onClick={onCTAClick}
             className="group px-8 py-4 bg-[#1DAA6C] hover:bg-[#168B57] text-black font-semibold rounded-lg transition-all duration-300 flex items-center gap-2 shadow-lg shadow-[#1DAA6C]/20 hover:shadow-[#1DAA6C]/40 hover:scale-105"
           >
-            Book a free call
+            {t.hero.primaryCta}
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </button>
 
@@ -53,7 +55,7 @@ export default function Hero({ onCTAClick, onStoriesClick }: HeroProps) {
             onClick={onStoriesClick}
             className="px-8 py-4 bg-transparent border-2 border-gray-700 hover:border-[#1DAA6C] text-white font-semibold rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#1DAA6C]/20"
           >
-            View Success Stories
+            {t.hero.secondaryCta}
           </button>
         </div>
 
@@ -61,15 +63,15 @@ export default function Hero({ onCTAClick, onStoriesClick }: HeroProps) {
           <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto">
             <div className="text-center">
               <div className="text-4xl font-bold text-[#1DAA6C] mb-2">24/7</div>
-              <div className="text-gray-400 text-sm">Availability</div>
+              <div className="text-gray-400 text-sm">{t.hero.stats.availability}</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-[#1DAA6C] mb-2">100+</div>
-              <div className="text-gray-400 text-sm">Workflows Built</div>
+              <div className="text-gray-400 text-sm">{t.hero.stats.workflows}</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-[#1DAA6C] mb-2">30+</div>
-              <div className="text-gray-400 text-sm">Happy Clients</div>
+              <div className="text-gray-400 text-sm">{t.hero.stats.clients}</div>
             </div>
           </div>
         </div>

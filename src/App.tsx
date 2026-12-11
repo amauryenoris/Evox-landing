@@ -9,40 +9,54 @@ import CTASection from './components/CTASection';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import FloatingCTA from './components/FloatingCTA';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import { privacyContent } from './i18n/privacy';
+import { useLanguage } from './i18n/useLanguage';
+
+const SITE_URL = 'https://evoxautomation.cloud';
+const PRIVACY_PATH = '/privacy';
+
+const isPrivacyPage = window.location.pathname.replace(/\/+$/, '') === PRIVACY_PATH;
+
+const scrollToSection = (sectionId: string) => {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+};
+
+const scrollToContact = () => scrollToSection('contact');
+const scrollToCaseStudies = () => scrollToSection('case-studies');
+const goToHomeSection = (sectionId: string) => window.location.assign(`/#${sectionId}`);
 
 function App() {
-  useEffect(() => {
-    document.title = 'EVOX LLC - Business Automation Agency | Miami, FL';
+  const { language, t } = useLanguage();
+  const title = isPrivacyPage ? privacyContent[language].pageTitle : t.meta.title;
 
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        'content',
-        'Transform your business with intelligent automation. EVOX LLC specializes in workflow automation, AI chatbots, and custom integrations in Miami, Florida.'
-      );
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content =
-        'Transform your business with intelligent automation. EVOX LLC specializes in workflow automation, AI chatbots, and custom integrations in Miami, Florida.';
-      document.head.appendChild(meta);
+  useEffect(() => {
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute('href', `${SITE_URL}${isPrivacyPage ? PRIVACY_PATH : '/'}`);
+  }, [title, t]);
+
+  // The browser looks for the #section before React has rendered it.
+  useEffect(() => {
+    if (window.location.hash) {
+      scrollToSection(window.location.hash.slice(1));
     }
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const scrollToContact = () => {
-    scrollToSection('contact');
-  };
-
-  const scrollToCaseStudies = () => {
-    scrollToSection('case-studies');
-  };
+  if (isPrivacyPage) {
+    return (
+      <div className="min-h-screen bg-black text-white">
+        <Header linkBase="/" />
+        <PrivacyPolicy />
+        <Footer onNavigate={goToHomeSection} />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-black text-white">

@@ -1,71 +1,31 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Calendar, Home, TrendingUp, Car, ChevronLeft, ChevronRight, Zap } from 'lucide-react';
+import { Calendar, Home, TrendingUp, Car, ChevronLeft, ChevronRight, Zap, LucideIcon } from 'lucide-react';
+import { useLanguage } from '../i18n/useLanguage';
+import type { Translations } from '../i18n/translations';
 
-const caseStudies = [
-  {
-    company: 'My Proud Havana',
-    icon: Home,
-    challenge: 'Managing 30+ Airbnb properties with manual calendar updates',
-    solution: 'Automated reservation processing to calendar integration',
-    result: 'Significant time savings and increased team productivity',
-    metrics: [
-      { label: 'Properties Automated', value: '30+' },
-      { label: 'Time Saved Weekly', value: '20hrs' },
-      { label: 'Error Reduction', value: '95%' },
-    ],
-  },
-  {
-    company: 'Emerald Bay',
-    icon: Calendar,
-    challenge: 'Manual apartment quote generation and follow-up',
-    solution: 'Custom web app for quote generation + automated email workflows to prospects',
-    result: 'Faster response times and improved lead conversion',
-    metrics: [
-      { label: 'Response Time', value: '10x faster' },
-      { label: 'Lead Conversion', value: '+45%' },
-      { label: 'Manual Work', value: '-80%' },
-    ],
-  },
-  {
-    company: 'BOI',
-    icon: Zap,
-    challenge: 'Sales process running manually — no CRM, no pipeline tracking, no follow-up automation',
-    solution: 'Full GoHighLevel CRM setup, custom sales funnel build, and end-to-end pipeline automation',
-    result: 'Structured sales process with automated follow-ups and full pipeline visibility',
-    metrics: [
-      { label: 'CRM Setup', value: '100%' },
-      { label: 'Pipeline Stages', value: 'Automated' },
-      { label: 'Follow-up Time', value: 'Zero' },
-    ],
-  },
-  {
-    company: 'Luz Wash Detailing',
-    icon: Car,
-    challenge: 'No online presence — clients had no way to find services or pricing before calling',
-    solution: 'Professional landing page with services, pricing, WhatsApp booking and mobile-first design',
-    result: 'Online presence established and ready to capture leads 24/7',
-    metrics: [
-      { label: 'Online Presence', value: 'Zero → Live' },
-      { label: 'Pricing & Services', value: 'Online 24/7' },
-      { label: 'Mobile Optimized', value: '100%' },
-    ],
-  },
-];
+const studyIcons = [Home, Calendar, Zap, Car];
 
-function StudyCard({ study }: { study: typeof caseStudies[0] }) {
+interface StudyCardProps {
+  study: Translations['caseStudies']['items'][number];
+  icon: LucideIcon;
+}
+
+function StudyCard({ study, icon: Icon }: StudyCardProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-black border border-gray-800 rounded-xl overflow-hidden">
       <div className="p-8">
         {/* Company header */}
         <div className="flex items-center gap-4 mb-6">
           <div className="w-14 h-14 bg-[#1DAA6C]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-            <study.icon className="w-7 h-7 text-[#1DAA6C]" />
+            <Icon className="w-7 h-7 text-[#1DAA6C]" />
           </div>
           <div>
             <h3 className="text-xl font-bold text-white">{study.company}</h3>
             <div className="flex items-center gap-2 text-gray-400 text-sm mt-1">
               <TrendingUp className="w-4 h-4 text-[#1DAA6C]" />
-              <span>Success Story</span>
+              <span>{t.caseStudies.successStory}</span>
             </div>
           </div>
         </div>
@@ -77,7 +37,7 @@ function StudyCard({ study }: { study: typeof caseStudies[0] }) {
               <span className="text-red-500 text-xs font-bold">!</span>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-gray-400 mb-1">Before</h4>
+              <h4 className="text-sm font-semibold text-gray-400 mb-1">{t.caseStudies.before}</h4>
               <p className="text-white text-sm">{study.challenge}</p>
             </div>
           </div>
@@ -86,7 +46,7 @@ function StudyCard({ study }: { study: typeof caseStudies[0] }) {
               <span className="text-blue-500 text-xs font-bold">→</span>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-gray-400 mb-1">What we did</h4>
+              <h4 className="text-sm font-semibold text-gray-400 mb-1">{t.caseStudies.whatWeDid}</h4>
               <p className="text-white text-sm">{study.solution}</p>
             </div>
           </div>
@@ -95,7 +55,7 @@ function StudyCard({ study }: { study: typeof caseStudies[0] }) {
               <span className="text-[#1DAA6C] text-xs font-bold">✓</span>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-gray-400 mb-1">What changed</h4>
+              <h4 className="text-sm font-semibold text-gray-400 mb-1">{t.caseStudies.whatChanged}</h4>
               <p className="text-white text-sm">{study.result}</p>
             </div>
           </div>
@@ -116,9 +76,11 @@ function StudyCard({ study }: { study: typeof caseStudies[0] }) {
 }
 
 export default function CaseStudies() {
+  const { t } = useLanguage();
+  const studies = t.caseStudies.items;
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
-  const total = caseStudies.length;
+  const total = studies.length;
   const prevIdx = (current - 1 + total) % total;
   const nextIdx = (current + 1) % total;
 
@@ -143,13 +105,13 @@ export default function CaseStudies() {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-            What changed for{' '}
+            {t.caseStudies.titleLead}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1DAA6C] to-[#168B57]">
-              our clients
+              {t.caseStudies.titleAccent}
             </span>
           </h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Real businesses we've worked with.
+            {t.caseStudies.subtitle}
           </p>
         </div>
 
@@ -157,15 +119,16 @@ export default function CaseStudies() {
         <div className="relative flex items-center justify-center" style={{ minHeight: '420px' }}>
 
           {/* Cards — all same size, positioned only via transform */}
-          <div style={{ position: 'relative', width: '100%', minHeight: '420px' }}>
-            {caseStudies.map((study, i) => {
+          {/* Mobile cards share one grid cell so the tallest one sets the height */}
+          <div className="grid sm:block" style={{ position: 'relative', width: '100%', minHeight: '420px' }}>
+            {studies.map((study, i) => {
               const pos = ((i - current) % total + total) % total;
               const isCenter = pos === 0;
               const isRight  = pos === 1;
               const isLeft   = pos === total - 1;
 
               return (
-                <div key={i}>
+                <div key={i} className="[grid-area:1/1]">
                   {/* Desktop: 3-card layout */}
                   <div
                     onClick={() => {
@@ -192,21 +155,19 @@ export default function CaseStudies() {
                       cursor: (!isCenter && (isLeft || isRight)) ? 'pointer' : 'default',
                     }}
                   >
-                    <StudyCard study={study} />
+                    <StudyCard study={study} icon={studyIcons[i]} />
                   </div>
 
                   {/* Mobile: single card crossfade */}
                   <div
                     className="block sm:hidden"
                     style={{
-                      position: i === 0 ? 'relative' : 'absolute',
-                      inset: 0,
                       opacity: isCenter ? 1 : 0,
                       transition: 'opacity 0.7s ease-in-out',
                       pointerEvents: isCenter ? 'auto' : 'none',
                     }}
                   >
-                    <StudyCard study={study} />
+                    <StudyCard study={study} icon={studyIcons[i]} />
                   </div>
                 </div>
               );
@@ -216,6 +177,7 @@ export default function CaseStudies() {
           {/* Arrow left */}
           <button
             onClick={() => handleManual(() => setCurrent(prevIdx))}
+            aria-label={t.caseStudies.previous}
             className="absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black border border-gray-700 hover:border-[#1DAA6C] text-gray-400 hover:text-[#1DAA6C] flex items-center justify-center transition-all duration-200"
             style={{ zIndex: 3 }}
           >
@@ -225,6 +187,7 @@ export default function CaseStudies() {
           {/* Arrow right */}
           <button
             onClick={() => handleManual(() => setCurrent(nextIdx))}
+            aria-label={t.caseStudies.next}
             className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black border border-gray-700 hover:border-[#1DAA6C] text-gray-400 hover:text-[#1DAA6C] flex items-center justify-center transition-all duration-200"
             style={{ zIndex: 3 }}
           >
@@ -234,10 +197,11 @@ export default function CaseStudies() {
 
         {/* Dots */}
         <div className="flex justify-center gap-2 mt-10">
-          {caseStudies.map((_, i) => (
+          {studies.map((_, i) => (
             <button
               key={i}
               onClick={() => handleManual(() => setCurrent(i))}
+              aria-label={`${t.caseStudies.goTo} ${i + 1}`}
               style={{
                 width: i === current ? '1.75rem' : '0.6rem',
                 height: '0.6rem',

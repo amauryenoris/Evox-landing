@@ -1,10 +1,12 @@
 import { Mail, Phone } from 'lucide-react';
+import { useLanguage } from '../i18n/useLanguage';
 
 interface FooterProps {
   onNavigate: (section: string) => void;
 }
 
 export default function Footer({ onNavigate }: FooterProps) {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -15,12 +17,12 @@ export default function Footer({ onNavigate }: FooterProps) {
             <div className="flex items-center mb-4">
               <img
                 src="/assets/logo/sobre_fondo_oscuro.png"
-                alt="EVOX LLC"
+                alt="EvoX Automated Solutions"
                 className="h-10 w-auto"
               />
             </div>
             <p className="text-gray-400 text-sm mb-4 max-w-md">
-              Your technology partner in Miami. One point of contact to choose, set up and connect the tools your business needs.
+              {t.footer.description}
             </p>
             <div className="flex flex-col gap-2 text-sm">
               <a href="tel:5616433909" className="text-gray-400 hover:text-[#1DAA6C] transition-colors flex items-center gap-2">
@@ -35,14 +37,14 @@ export default function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
+            <h3 className="text-white font-semibold mb-4">{t.footer.quickLinks}</h3>
             <ul className="space-y-2">
               <li>
                 <button
                   onClick={() => onNavigate('services')}
                   className="text-gray-400 hover:text-[#1DAA6C] transition-colors text-sm"
                 >
-                  Services
+                  {t.header.services}
                 </button>
               </li>
               <li>
@@ -50,7 +52,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                   onClick={() => onNavigate('case-studies')}
                   className="text-gray-400 hover:text-[#1DAA6C] transition-colors text-sm"
                 >
-                  Case Studies
+                  {t.header.caseStudies}
                 </button>
               </li>
               <li>
@@ -58,25 +60,30 @@ export default function Footer({ onNavigate }: FooterProps) {
                   onClick={() => onNavigate('contact')}
                   className="text-gray-400 hover:text-[#1DAA6C] transition-colors text-sm"
                 >
-                  Contact
+                  {t.header.contact}
                 </button>
+              </li>
+              <li>
+                <a href="/privacy" className="text-gray-400 hover:text-[#1DAA6C] transition-colors text-sm">
+                  {t.footer.privacy}
+                </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-4">Location</h3>
+            <h3 className="text-white font-semibold mb-4">{t.footer.location}</h3>
             <p className="text-gray-400 text-sm">
               Miami, Florida
               <br />
-              United States
+              {t.footer.country}
             </p>
           </div>
         </div>
 
         <div className="pt-8 border-t border-gray-800 text-center">
           <p className="text-gray-400 text-sm">
-            {currentYear} EVOX LLC. All rights reserved.
+            © {currentYear} EvoX Automated Solutions LLC. {t.footer.rights}
           </p>
         </div>
       </div>
